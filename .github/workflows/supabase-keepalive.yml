@@ -1,0 +1,23 @@
+name: Supabase Keepalive
+
+on:
+schedule:
+- cron: ‘30 3,15 * * *’
+workflow_dispatch:
+
+jobs:
+keepalive:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Send database request
+    run: |
+      curl --fail-with-body --silent --show-error \
+        -X POST "$SUPABASE_URL/rest/v1/rpc/keep_project_active" \
+        -H "apikey: $SUPABASE_ANON_KEY" \
+        -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{}'
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
